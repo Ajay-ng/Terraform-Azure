@@ -14,9 +14,7 @@ provider "azurerm" {
     
   }
 }
-variable "count_var" {
-  description = "How many containers"
-}
+
 
 variable "count_names" {
   type = list(string)
@@ -37,9 +35,13 @@ resource "azurerm_storage_account" "example" {
 }
 
 resource "azurerm_storage_container" "example" {
+  for_each = var.count_names
   name                  = "cont-${var.count_names[count.index]}"
   storage_account_id    = azurerm_storage_account.example.id
   container_access_type = "private"
-  count = length(var.count_names)
+  
 }
 
+
+#count → When you want to create a specific number of resources (e.g., 3 Resource Groups).
+#for_each → When you want to create resources based on specific names or keys (e.g., dev, test, prod).
